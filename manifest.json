@@ -1,0 +1,9 @@
+{
+  "name": "Canadian Tuxedo Ice Breakers",
+  "short_name": "Ice Breakers",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1a2f4a",
+  "theme_color": "#1a2f4a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

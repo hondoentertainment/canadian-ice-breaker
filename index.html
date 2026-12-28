@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="15 ice breaker questions for your Canadian Tuxedo Party — gather your group and start the conversation.">
+  <meta name="description" content="Ice breaker decks for any party. Draw a card, take turns, add your own questions, and share the deck. Works offline.">
   <title>Canadian Tuxedo Party · Ice Breakers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1a2f4a">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,20 +26,58 @@
     </header>
 
     <main class="content">
+      <section class="play" aria-labelledby="play-heading">
+        <h2 class="visually-hidden" id="play-heading">Play</h2>
+        <div class="deck-picker" id="deck-picker" role="group" aria-label="Choose a deck"></div>
+        <p class="deck-blurb" id="deck-blurb"></p>
+
+        <article class="draw-card">
+          <div class="draw-card__progress" aria-hidden="true"><span id="progress-bar"></span></div>
+          <div aria-live="polite">
+            <p class="draw-card__count" id="card-count"></p>
+            <p class="draw-card__text" id="card-text"></p>
+            <p class="draw-card__starter" id="card-starter"></p>
+          </div>
+        </article>
+
+        <button class="button button--primary" id="next" type="button">Next question</button>
+        <div class="controls">
+          <button class="button" id="back" type="button">Back</button>
+          <button class="button" id="skip" type="button">Save for later</button>
+          <button class="button" id="timer" type="button">Start turn</button>
+          <button class="button" id="share" type="button">Share deck</button>
+          <button class="button button--wide-only" id="big-screen" type="button" aria-pressed="false">Big screen</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <noscript><p class="status">Turn on JavaScript to draw questions.</p></noscript>
+      </section>
+
       <section class="instructions" aria-labelledby="instructions-heading">
         <h2 class="section-heading" id="instructions-heading">How to play</h2>
         <ol class="instructions__list">
-          <li>Pick a question from the list below.</li>
-          <li>Gather a small group of 3–5 people and read the question out loud.</li>
+          <li>Gather a small group of 3–5 people and pick a deck.</li>
+          <li>Read the card out loud. The line under it says who goes first.</li>
           <li>Give everyone a turn to answer. Listen, laugh, follow the tangents.</li>
-          <li>When you're ready for a fresh mix, break into new groups and pick again.</li>
+          <li>When you're ready for a fresh mix, break into new groups and draw again.</li>
         </ol>
       </section>
 
-      <section class="questions" aria-labelledby="questions-heading">
-        <h2 class="section-heading" id="questions-heading">Questions</h2>
+      <details class="panel">
+        <summary>Add your own questions</summary>
+        <form id="custom-form">
+          <label for="custom-input">One question per line</label>
+          <textarea id="custom-input" rows="3" placeholder="What's the best thing that happened to you this year?"></textarea>
+          <button class="button" type="submit">Add questions</button>
+        </form>
+        <p class="hint" id="custom-count"></p>
+        <ul class="custom-list" id="custom-list"></ul>
+        <p class="hint">Share deck puts your questions inside the link, so friends get the same ones.</p>
+      </details>
+
+      <details class="panel">
+        <summary id="list-heading">All questions</summary>
         <ol class="question-grid" id="question-grid"></ol>
-      </section>
+      </details>
     </main>
 
     <footer class="footer">
@@ -44,6 +85,6 @@
     </footer>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
