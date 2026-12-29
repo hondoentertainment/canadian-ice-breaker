@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="People bingo for any party. Everyone gets a different card, meets the room, and keeps a list of who they met. Works offline.">
+  <title>People Bingo · Ice Breakers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1a2f4a">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="page">
+    <header class="site-header">
+      <h1 class="site-header__title"><span>People</span> <span class="site-header__title-accent">Bingo</span></h1>
+      <nav class="game-nav" aria-label="Games"><a href="./">Question decks</a> <a href="bingo.html" aria-current="page">People bingo</a></nav>
+    </header>
+    <main class="content">
+      <section aria-labelledby="card-heading">
+        <h2 class="section-heading" id="card-heading">Find someone who…</h2>
+        <p class="hint">Tap a square and type the name of a person it's true for. Four in a row wins. One person can sign two squares at most, and everyone's card is different.</p>
+        <ol class="bingo" id="bingo"></ol>
+        <p class="status" id="status" role="status"></p>
+        <div class="controls">
+          <button class="button" id="share" type="button">Invite the room</button>
+          <button class="button" id="new-card" type="button">New card</button>
+        </div>
+        <noscript><p class="status">Turn on JavaScript to get a card.</p></noscript>
+      </section>
+
+      <section class="panel" id="met" aria-labelledby="met-heading" hidden>
+        <h2 class="section-heading" id="met-heading">People you met</h2>
+        <ul class="custom-list" id="met-list"></ul>
+        <button class="button" id="copy-met" type="button">Copy the list</button>
+      </section>
+
+      <details class="panel">
+        <summary>Host setup</summary>
+        <form id="own-form">
+          <label for="own-input">Your own squares, one per line. Each finishes “Find someone who…”</label>
+          <textarea id="own-input" rows="4" placeholder="was at last year's party"></textarea>
+          <button class="button" type="submit">Use these squares</button>
+        </form>
+        <p class="hint">Your squares are on every card. The rest are filled in. Send the room your link afterward, because they travel inside it.</p>
+        <form id="print-form">
+          <label for="print-count">Paper cards to print, two to a page</label>
+          <input id="print-count" type="number" min="1" max="60" value="10" inputmode="numeric">
+          <button class="button" type="submit">Print cards</button>
+        </form>
+      </details>
+    </main>
+  </div>
+
+  <dialog class="signer" id="signer" aria-labelledby="signer-prompt">
+    <form id="signer-form" method="dialog">
+      <p class="signer__lead">Find someone who</p>
+      <p class="signer__prompt" id="signer-prompt"></p>
+      <label for="signer-name">Their name</label>
+      <input id="signer-name" maxlength="40" autocomplete="off" autocapitalize="words" list="known-names">
+      <datalist id="known-names"></datalist>
+      <p class="signer__error" id="signer-error" role="alert"></p>
+      <div class="controls">
+        <button class="button button--primary" type="submit">Sign the square</button>
+        <button class="button" type="button" id="signer-clear">Clear</button>
+        <button class="button" type="button" id="signer-close">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+  <script type="module" src="bingo-app.js"></script>
+</body>
+</html>
