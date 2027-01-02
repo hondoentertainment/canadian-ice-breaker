@@ -1,6 +1,6 @@
 // Party Wi-Fi is bad: keep the whole deck on the phone after one visit.
-const CACHE = "ice-breakers-v1";
-const SHELL = ["./", "index.html", "styles.css", "app.js", "deck.js", "manifest.json", "icon.svg"];
+const CACHE = "ice-breakers-v2";
+const SHELL = ["./", "index.html", "styles.css", "app.js", "deck.js", "bingo.html", "bingo-app.js", "bingo.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
